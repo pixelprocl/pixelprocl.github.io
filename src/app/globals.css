@@ -327,3 +327,28 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* ===== Planes Vuelve ===== */
+.plans-section { background: #071426; overflow: hidden; }
+.plans-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 44px; align-items: stretch; }
+.plans-grid > * { display: flex; }
+.plan-card { position: relative; display: flex; flex-direction: column; width: 100%; padding: 28px 24px; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(145deg, rgba(20, 45, 70, .62), rgba(8, 24, 42, .78)); }
+.plan-card.featured { border-color: rgba(0, 212, 255, .45); box-shadow: 0 24px 70px rgba(0, 142, 255, .14); }
+.plan-badge { position: absolute; top: 16px; right: 16px; max-width: 150px; padding: 5px 9px; border: 1px solid rgba(0, 212, 255, .3); border-radius: 5px; color: var(--cyan); font-size: 9px; line-height: 1.35; text-align: center; text-transform: uppercase; letter-spacing: .08em; }
+.plan-card h3 { margin: 0 0 6px; font-size: 20px; letter-spacing: -.02em; }
+.plan-tagline { margin: 0 0 18px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.plan-price { font-size: 34px; font-weight: 700; letter-spacing: -.04em; }
+.plan-price span { color: #99aec1; font-size: 11px; font-weight: 500; letter-spacing: 0; }
+.plan-features { list-style: none; margin: 22px 0; padding: 0; display: grid; gap: 11px; flex: 1; align-content: start; }
+.plan-features li { display: flex; gap: 9px; align-items: flex-start; color: #d3e1ee; font-size: 12px; line-height: 1.55; }
+.plan-features svg { flex: 0 0 auto; margin-top: 3px; color: var(--cyan); }
+.plan-note { margin: 0 0 16px; color: #8aa3b9; font-size: 10px; line-height: 1.6; }
+.plan-card .button { justify-content: center; }
+.plans-extra { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 24px; }
+.plans-extra > div { padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255, 255, 255, .018); }
+.plans-extra h4 { margin: 0 0 8px; font-size: 14px; }
+.plans-extra p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+@media (max-width: 1000px) {
+  .plans-grid { grid-template-columns: 1fr; max-width: 560px; margin-inline: auto; }
+  .plans-extra { grid-template-columns: 1fr; }
+}

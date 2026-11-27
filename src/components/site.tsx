@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
-import { faqs, projects, services } from "@/data/site-content";
+import { faqs, plans, projects, services } from "@/data/site-content";
 import { siteConfig } from "@/lib/config";
 import { ContactForm } from "@/components/contact-form";
 
@@ -233,9 +233,9 @@ function Booking() {
             <span className="eyebrow">Una solución concreta</span>
             <h2>Tu negocio organizado. <span className="gradient-text">Tus reservas en orden.</span></h2>
             <p>Un sistema de agendamiento pensado para simplificar la administración de horas, reservas y clientes de tu negocio.</p>
-            <div className="price-card"><span className="price-label">Sistema de agendamiento personalizado</span><span className="price">$500.000 CLP</span></div>
+            <div className="price-card"><span className="price-label">Vuelve · sistema de agendamiento</span><span className="price">Desde $200.000 CLP</span></div>
             <div><a className="button button-primary" href="#contacto">Solicitar mi sistema de agendamiento <ArrowRight size={15} /></a></div>
-            <p className="booking-note">El alcance final se acuerda según los requerimientos de tu proyecto. La vista es una demostración visual: no procesa ni guarda reservas.</p>
+            <p className="booking-note">Pago único; dominio y hosting se contratan aparte, a tu nombre. La vista es una demostración visual: no procesa ni guarda reservas.</p>
           </div>
         </Reveal>
         <Reveal delay={.1}>
@@ -255,6 +255,57 @@ function Booking() {
               </div>
             </div>
             <div className="demo-footer">Ejemplo visual con datos ficticios. No se realizan ni almacenan reservas.</div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function Plans() {
+  function selectPlan(name: string, price: string) {
+    window.dispatchEvent(new CustomEvent("pixelpro:select-plan", {
+      detail: { name, price },
+    }));
+  }
+
+  return (
+    <section className="section plans-section" id="planes">
+      <div className="container">
+        <Reveal>
+          <SectionHeading
+            eyebrow="Vuelve · Planes"
+            title={<>Tu web con reservas, <span className="gradient-text">desde $200.000.</span></>}
+            description="Pago único por la implementación. Tus reservas viven en tu propio Google (Sheets y Calendar) y el dominio y el hosting quedan a tu nombre."
+          />
+        </Reveal>
+        <div className="plans-grid">
+          {plans.map((plan, i) => (
+            <Reveal key={plan.name} delay={i * 0.08}>
+              <article className={`plan-card${plan.featured ? " featured" : ""}`}>
+                {plan.badge ? <span className="plan-badge">{plan.badge}</span> : null}
+                <h3>{plan.name}</h3>
+                <p className="plan-tagline">{plan.tagline}</p>
+                <div className="plan-price">{plan.price}<span> CLP · pago único</span></div>
+                <ul className="plan-features">
+                  {plan.features.map((feature) => <li key={feature}><Check size={13} />{feature}</li>)}
+                </ul>
+                {plan.note ? <p className="plan-note">{plan.note}</p> : null}
+                <a
+                  className={`button ${plan.featured ? "button-primary" : "button-secondary"}`}
+                  href="#contacto"
+                  onClick={() => selectPlan(plan.name, plan.price)}
+                >
+                  Quiero el plan {plan.name} <ArrowRight size={15} />
+                </a>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal>
+          <div className="plans-extra">
+            <div><h4>Incluido en todos los planes</h4><p>Un mes de mantenimiento y cambios sin costo después de la entrega. Pasado ese mes, los cambios se cotizan según lo que necesites.</p></div>
+            <div><h4>Lo que se paga aparte, a tu nombre</h4><p>Dominio .cl ≈ $11.800 al año y hosting ≈ $64.000–$76.000 al año (valores referenciales con IVA, según el proveedor). Los contratas tú y te acompañamos en el proceso.</p></div>
           </div>
         </Reveal>
       </div>
@@ -461,7 +512,7 @@ export function Site() {
     <>
       <Header />
       <main>
-        <Hero /><Services /><Booking /><Difference /><Portfolio /><About /><Process /><FAQ /><Contact />
+        <Hero /><Services /><Booking /><Plans /><Difference /><Portfolio /><About /><Process /><FAQ /><Contact />
       </main>
       <Footer />
     </>

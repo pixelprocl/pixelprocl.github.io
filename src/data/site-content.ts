@@ -115,7 +115,17 @@ export const faqs = [
   {
     question: "¿Cómo funciona el sistema de agendamiento?",
     answer:
-      "Se adapta a cómo atiende tu negocio e incluye gestión de reservas y horas. El sistema tiene un precio de $500.000 CLP; el alcance se acuerda según tus requerimientos.",
+      "Se adapta a cómo atiende tu negocio e incluye gestión de reservas y horas. Vuelve es nuestro sistema de agendamiento: una web con reservas conectada a tu Google Sheets y Google Calendar. Parte desde $200.000 CLP en pago único, con tres planes (Inicio, Agenda y Completo); mira la sección Planes.",
+  },
+  {
+    question: "¿Qué pago aparte del sistema?",
+    answer:
+      "El dominio y el hosting los contratas tú, a tu nombre, y te acompañamos en el proceso. Como referencia, el dominio .cl ronda los $11.800 al año y el hosting compartido entre $64.000 y $76.000 al año (valores con IVA que varían según el proveedor).",
+  },
+  {
+    question: "¿Qué pasa después de la entrega?",
+    answer:
+      "Incluimos un mes de mantenimiento y cambios sin costo. Pasado ese mes, los cambios y ajustes se cotizan según lo que necesites.",
   },
   {
     question: "¿Qué necesito para comenzar?",
@@ -126,5 +136,57 @@ export const faqs = [
     question: "¿Cómo puedo solicitar una cotización?",
     answer:
       "Escríbenos mediante el formulario o WhatsApp y describe brevemente tu idea. Te contactaremos para conversar sobre lo que necesitas.",
+  },
+];
+
+export const plans: {
+  name: string;
+  price: string;
+  tagline: string;
+  features: string[];
+  featured: boolean;
+  badge?: string;
+  note?: string;
+}[] = [
+  {
+    name: "Inicio",
+    price: "$200.000",
+    tagline: "Tu web con reservas, en una sola página.",
+    features: [
+      "Sitio de 1 página con tu marca y colores",
+      "Servicios editables desde Google Sheets",
+      "Formulario de solicitud de hora que guarda en tu planilla",
+      "Botón de WhatsApp",
+      "Publicación en tu dominio y hosting (asistida)",
+      "Video de capacitación",
+    ],
+    featured: false,
+  },
+  {
+    name: "Agenda",
+    price: "$350.000",
+    tagline: "El sistema completo de solicitudes, con tu calendario.",
+    features: [
+      "Todo lo del plan Inicio",
+      "Sitio de 4 páginas: Inicio, Servicios, Sobre mí y Contacto",
+      "Evento automático en Google Calendar marcado “Por confirmar”",
+      "Videollamada de capacitación de 30 minutos",
+    ],
+    featured: true,
+    badge: "Recomendado",
+  },
+  {
+    name: "Completo",
+    price: "$500.000",
+    tagline: "Para fidelizar y conocer a tus clientes.",
+    features: [
+      "Todo lo del plan Agenda",
+      "Puntos de fidelización y ficha de clientes en planilla",
+      "Una sección adicional a elección",
+      "Videollamada de capacitación de 60 minutos",
+    ],
+    featured: false,
+    badge: "Módulo de puntos en desarrollo",
+    note: "Los puntos de fidelización están en desarrollo. Consulta disponibilidad antes de contratar este plan.",
   },
 ];

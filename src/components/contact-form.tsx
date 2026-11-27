@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { ArrowRight } from "lucide-react";
 import { siteConfig } from "@/lib/config";
 
@@ -22,6 +22,28 @@ export function ContactForm() {
   const [values, setValues] = useState(initial);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<{ type: "success" | "error"; message: string } | null>(null);
+
+  useEffect(() => {
+    function selectPlan(event: Event) {
+      const detail = (event as CustomEvent<{ name: string; price: string }>).detail;
+      if (!detail) return;
+
+      setValues((current) => ({
+        ...current,
+        service: "Sistema de agendamiento",
+        message: `Estoy interesado/a en el plan ${detail.name} (${detail.price} CLP, pago único). Quiero recibir información sobre la contratación y los próximos pasos.`,
+      }));
+      setErrors({});
+      setStatus(null);
+
+      window.setTimeout(() => {
+        document.getElementById("contact-name")?.focus();
+      }, 350);
+    }
+
+    window.addEventListener("pixelpro:select-plan", selectPlan);
+    return () => window.removeEventListener("pixelpro:select-plan", selectPlan);
+  }, []);
 
   function update(field: keyof Values, value: string) {
     setValues((current) => ({ ...current, [field]: value }));
