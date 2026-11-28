@@ -30,7 +30,7 @@ export function ContactForm() {
 
       setValues((current) => ({
         ...current,
-        service: "Sistema de agendamiento",
+        service: "Sistemas de agendamiento (Vuelve)",
         message: `Estoy interesado/a en el plan ${detail.name} (${detail.price} CLP, pago único). Quiero recibir información sobre la contratación y los próximos pasos.`,
       }));
       setErrors({});
@@ -41,8 +41,24 @@ export function ContactForm() {
       }, 350);
     }
 
+    function selectService(event: Event) {
+      const detail = (event as CustomEvent<{ service: string }>).detail;
+      if (!detail?.service) return;
+
+      setValues((current) => ({ ...current, service: detail.service }));
+      setErrors({});
+      setStatus(null);
+      window.setTimeout(() => {
+        document.getElementById("contact-service")?.focus();
+      }, 350);
+    }
+
     window.addEventListener("pixelpro:select-plan", selectPlan);
-    return () => window.removeEventListener("pixelpro:select-plan", selectPlan);
+    window.addEventListener("pixelpro:select-service", selectService);
+    return () => {
+      window.removeEventListener("pixelpro:select-plan", selectPlan);
+      window.removeEventListener("pixelpro:select-service", selectService);
+    };
   }, []);
 
   function update(field: keyof Values, value: string) {
@@ -97,9 +113,9 @@ export function ContactForm() {
         <select id="contact-service" name="service" value={values.service} onChange={(e) => update("service", e.target.value)} aria-invalid={Boolean(errors.service)} aria-describedby={errors.service ? "error-service" : undefined}>
           <option value="">Selecciona un servicio</option>
           <option value="Diseño y desarrollo web">Diseño y desarrollo web</option>
-          <option value="Sistema de agendamiento">Sistema de agendamiento</option>
-          <option value="Aplicación Android">Aplicación Android</option>
-          <option value="Software personalizado">Software personalizado</option>
+          <option value="Sistemas de agendamiento (Vuelve)">Sistemas de agendamiento (Vuelve)</option>
+          <option value="Aplicaciones Android">Aplicaciones Android</option>
+          <option value="Software y automatización a medida">Software y automatización a medida</option>
           <option value="Otro">Otro</option>
         </select>
         {errors.service && <span className="field-error" id="error-service">{errors.service}</span>}

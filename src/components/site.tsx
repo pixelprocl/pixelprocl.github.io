@@ -5,6 +5,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
+  Copy,
   ChevronLeft,
   ChevronRight,
   Code2,
@@ -29,10 +30,10 @@ import { ContactForm } from "@/components/contact-form";
 const navItems = [
   ["Inicio", "#inicio"],
   ["Servicios", "#servicios"],
-  ["Soluciones", "#soluciones"],
+  ["Vuelve (Agendamiento)", "#soluciones"],
   ["Portafolio", "#portafolio"],
-  ["Nosotros", "#nosotros"],
-  ["Contacto", "#contacto"],
+  ["Proceso", "#proceso"],
+  ["Preguntas", "#preguntas"],
 ];
 
 function Logo() {
@@ -126,7 +127,7 @@ function Header() {
             </a>
           ))}
           <a className="button button-primary nav-cta" href="#contacto" onClick={() => setOpen(false)}>
-            Solicitar cotización <ArrowUpRight size={14} />
+            Cotizar proyecto <ArrowUpRight size={14} />
           </a>
         </nav>
       </div>
@@ -156,16 +157,20 @@ function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: reduce ? 0 : 0.7 }}
         >
-          <div className="hero-kicker">Tecnología que impulsa ideas</div>
-          <h1>Transformamos ideas en <span className="gradient-text">soluciones digitales.</span></h1>
+          <div className="hero-kicker">Desarrollo web · Sistemas de agendamiento · Apps Android · Software a medida</div>
+          <h1>Tecnología a la medida para <span className="gradient-text">ordenar y hacer crecer tu negocio.</span></h1>
           <p>
-            Diseñamos y desarrollamos experiencias web, sistemas inteligentes y software personalizado para impulsar tu negocio.
+            Creamos sitios web modernos, sistemas de reservas y herramientas digitales pensadas para la forma real en que trabajas. Sin costos ocultos y con acompañamiento paso a paso.
           </p>
           <div className="hero-actions">
-            <a className="button button-primary" href="#servicios">Conoce nuestros servicios <ArrowRight size={15} /></a>
-            <a className="button button-secondary" href="#contacto">Hablemos de tu proyecto <MessageCircle size={15} /></a>
+            <a className="button button-primary" href="#contacto">Cotizar mi proyecto <ArrowRight size={15} /></a>
+            <a className="button button-secondary" href="#planes">Ver planes de agendamiento <MessageCircle size={15} /></a>
           </div>
-          <div className="hero-proof"><span className="proof-dot" /> Soluciones digitales pensadas para tu negocio</div>
+          <div className="hero-proof">
+            <span><Check size={13} /> Pago único por implementación</span>
+            <span><Check size={13} /> Sin comisiones por venta o reserva</span>
+            <span><Check size={13} /> Dominio y datos siempre a tu nombre</span>
+          </div>
         </motion.div>
         <motion.div
           className="hero-art"
@@ -204,16 +209,29 @@ function Services() {
   return (
     <section className="section services-section" id="servicios">
       <div className="container">
-        <Reveal><SectionHeading eyebrow="Lo que hacemos" title={<>Tecnología para avanzar, <span className="gradient-text">a tu manera.</span></>} description="Un socio tecnológico para crear experiencias digitales, optimizar procesos y dar forma a nuevas ideas." /></Reveal>
+        <Reveal><SectionHeading eyebrow="Servicios" title={<>Soluciones digitales pensadas para resolver problemas reales.</>} description="Elige una solución lista para implementar o desarrollamos una herramienta desde cero según tus procesos." /></Reveal>
         <div className="service-grid">
-          {services.map(({ number, title, description, features, icon: Icon, id }, index) => (
+          {services.map(({ number, title, audience, description, features, reference, cta, icon: Icon, id }, index) => (
             <Reveal key={id} delay={index * .07}>
               <article className="service-card">
                 <span className="service-index">SERVICIO / {number}</span>
                 <div className="service-icon"><Icon size={20} strokeWidth={1.7} /></div>
                 <h3>{title}</h3>
+                <h4>Para quién es</h4>
+                <p>{audience}</p>
+                <h4>Descripción</h4>
                 <p>{description}</p>
+                <h4>Qué incluye</h4>
                 <div className="service-features">{features.map((feature) => <span key={feature}><Check size={12} />{feature}</span>)}</div>
+                <h4>Referencia comercial</h4>
+                <p className="service-reference">{reference}</p>
+                <a
+                  className="text-link service-cta"
+                  href={id === "agendamiento" ? "#planes" : "#contacto"}
+                  onClick={id === "agendamiento" ? undefined : () => window.dispatchEvent(new CustomEvent("pixelpro:select-service", { detail: { service: title } }))}
+                >
+                  {cta} <ArrowRight size={14} />
+                </a>
               </article>
             </Reveal>
           ))}
@@ -224,18 +242,38 @@ function Services() {
 }
 
 function Booking() {
-  const days = ["L", "M", "X", "J", "V", "S", "D", "27", "28", "29", "30", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31"];
+  const [month, setMonth] = useState(() => new Date());
+  const [selectedDay, setSelectedDay] = useState(() => new Date().getDate());
+  const monthStart = new Date(month.getFullYear(), month.getMonth(), 1);
+  const monthDays = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
+  const firstWeekday = (monthStart.getDay() + 6) % 7;
+  const selectedDate = new Date(month.getFullYear(), month.getMonth(), selectedDay);
+  const today = new Date();
+  const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  const currentMonthStart = new Date(today.getFullYear(), today.getMonth(), 1);
+  const canGoToPreviousMonth = monthStart > currentMonthStart;
+  const monthLabel = month.toLocaleDateString("es-CL", { month: "long", year: "numeric" });
+  const isToday = selectedDate.toDateString() === today.toDateString();
+  const isTomorrow = selectedDate.toDateString() === new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1).toDateString();
+  const selectedLabel = isToday ? "Hoy" : isTomorrow ? "Mañana" : selectedDate.toLocaleDateString("es-CL", { day: "numeric", month: "short" });
+
+  function changeMonth(offset: number) {
+    const nextMonth = new Date(month.getFullYear(), month.getMonth() + offset, 1);
+    setMonth(nextMonth);
+    setSelectedDay(Math.min(selectedDay, new Date(nextMonth.getFullYear(), nextMonth.getMonth() + 1, 0).getDate()));
+  }
+
   return (
     <section className="section booking-section" id="soluciones">
       <div className="container booking-layout">
         <Reveal>
           <div className="booking-copy">
             <span className="eyebrow">Una solución concreta</span>
-            <h2>Tu negocio organizado. <span className="gradient-text">Tus reservas en orden.</span></h2>
-            <p>Un sistema de agendamiento pensado para simplificar la administración de horas, reservas y clientes de tu negocio.</p>
+            <h2>Vuelve: tu web con reservas, <span className="gradient-text">sin pagar mensualidades.</span></h2>
+            <p>Tus clientes ven tus servicios y solicitan su hora en línea. La información queda guardada en tu propio Google Sheets y Google Calendar, y el dominio es 100% tuyo.</p>
             <div className="price-card"><span className="price-label">Vuelve · sistema de agendamiento</span><span className="price">Desde $200.000 CLP</span></div>
-            <div><a className="button button-primary" href="#contacto">Solicitar mi sistema de agendamiento <ArrowRight size={15} /></a></div>
-            <p className="booking-note">Pago único; dominio y hosting se contratan aparte, a tu nombre. La vista es una demostración visual: no procesa ni guarda reservas.</p>
+            <div><a className="button button-primary" href="#planes">Ver planes de Vuelve <ArrowRight size={15} /></a></div>
+            <p className="booking-note">Pago único; dominio y hosting se contratan aparte, a tu nombre. La agenda que ves es una demostración visual con datos ficticios; no procesa ni guarda reservas.</p>
           </div>
         </Reveal>
         <Reveal delay={.1}>
@@ -246,11 +284,39 @@ function Booking() {
             </div>
             <div className="booking-body">
               <div>
-                <div className="calendar-head"><span>Octubre 2026</span><span className="calendar-controls"><ChevronLeft size={12} /><ChevronRight size={12} /></span></div>
-                <div className="calendar-grid">{days.map((day, i) => <span key={`${day}-${i}`} className={`${i < 7 ? "weekday " : ""}${i === 11 ? "selected" : ""}${[9, 13, 16, 19, 23, 26, 30, 34, 37].includes(i) ? "available" : ""}`}>{day}</span>)}</div>
+                <div className="calendar-head">
+                  <span>{monthLabel.charAt(0).toLocaleUpperCase("es-CL") + monthLabel.slice(1)}</span>
+                  <span className="calendar-controls">
+                    <button type="button" aria-label="Mes anterior" disabled={!canGoToPreviousMonth} onClick={() => changeMonth(-1)}><ChevronLeft size={12} /></button>
+                    <button type="button" aria-label="Mes siguiente" onClick={() => changeMonth(1)}><ChevronRight size={12} /></button>
+                  </span>
+                </div>
+                <div className="calendar-grid">
+                  {["L", "M", "X", "J", "V", "S", "D"].map((day, index) => <span key={`${day}-${index}`} className="weekday">{day}</span>)}
+                  {Array.from({ length: firstWeekday }, (_, index) => <span key={`empty-${index}`} aria-hidden="true" />)}
+                  {Array.from({ length: monthDays }, (_, index) => {
+                    const day = index + 1;
+                    const date = new Date(month.getFullYear(), month.getMonth(), day);
+                    const dateIsPast = date < todayStart;
+                    const available = !dateIsPast && day % 3 !== 0;
+                    return (
+                      <button
+                        key={day}
+                        type="button"
+                        className={`${selectedDay === day ? "selected" : ""}${available ? " available" : ""}`}
+                        aria-label={`${day} de ${month.toLocaleDateString("es-CL", { month: "long" })}${available ? ", disponible" : ""}`}
+                        aria-pressed={selectedDay === day}
+                        disabled={dateIsPast}
+                        onClick={() => setSelectedDay(day)}
+                      >
+                        {day}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
               <div className="slots-column">
-                <div className="slots-title">Horas disponibles · 8 oct.</div>
+                <div className="slots-title">Horas disponibles · {selectedLabel}</div>
                 <div className="slot chosen">09:00 — 09:30</div><div className="slot">10:00 — 10:30</div><div className="slot">11:30 — 12:00</div>
               </div>
             </div>
@@ -275,8 +341,8 @@ function Plans() {
         <Reveal>
           <SectionHeading
             eyebrow="Vuelve · Planes"
-            title={<>Tu web con reservas, <span className="gradient-text">desde $200.000.</span></>}
-            description="Pago único por la implementación. Tus reservas viven en tu propio Google (Sheets y Calendar) y el dominio y el hosting quedan a tu nombre."
+            title={<>Elige el plan Vuelve <span className="gradient-text">que se ajusta a tu negocio.</span></>}
+            description="Los tres planes tienen pago único por implementación. Tus reservas viven en tu propio Google Sheets y Google Calendar, y el dominio y el hosting quedan a tu nombre."
           />
         </Reveal>
         <div className="plans-grid">
@@ -314,12 +380,10 @@ function Plans() {
 }
 
 const reasons: { icon: LucideIcon; title: string; detail: string }[] = [
-  { icon: Layers3, title: "Soluciones personalizadas", detail: "Cada proyecto responde a necesidades y procesos concretos." },
-  { icon: MousePointer2, title: "Diseño moderno y adaptable", detail: "Experiencias claras que se ajustan a distintos dispositivos." },
-  { icon: Zap, title: "Desarrollo orientado a objetivos", detail: "Priorizamos lo que tu negocio necesita resolver." },
-  { icon: MessageCircle, title: "Comunicación directa", detail: "Conversamos contigo durante el desarrollo de tu solución." },
-  { icon: Code2, title: "Tecnología escalable", detail: "Construimos con una base preparada para evolucionar." },
-  { icon: ShieldCheck, title: "Atención a cada negocio", detail: "El alcance se define contigo, según los requerimientos reales." },
+  { icon: Layers3, title: "A tu medida, no enlatado", detail: "Diseñamos la solución a partir de tus procesos y necesidades reales." },
+  { icon: ShieldCheck, title: "Propiedad total", detail: "El dominio, los datos y las cuentas quedan a tu nombre." },
+  { icon: MessageCircle, title: "Explicado en simple", detail: "Trato directo con quien desarrolla, sin intermediarios ni letra chica." },
+  { icon: Zap, title: "Soporte post-entrega", detail: "Te acompañamos durante 30 días después de entregar el proyecto." },
 ];
 
 function Difference() {
@@ -329,8 +393,8 @@ function Difference() {
         <Reveal>
           <div className="difference-intro">
             <span className="eyebrow">La diferencia Pixel Pro</span>
-            <h2>Más que tecnología. <span className="gradient-text">Un aliado digital.</span></h2>
-            <p>Nos involucramos en entender lo que quieres lograr para diseñar una solución útil, bien pensada y alineada con tu negocio.</p>
+            <h2>Trato directo, plazos claros y <span className="gradient-text">tecnología sin complicaciones.</span></h2>
+            <p>Hablas directamente con quien desarrolla tu proyecto: sin intermediarios ni letra chica. Definimos el alcance y los plazos contigo, y te explicamos cada paso en simple.</p>
             <a className="text-link" href="#contacto">Conversemos sobre tu idea <ArrowRight size={14} /></a>
           </div>
         </Reveal>
@@ -375,7 +439,15 @@ function Portfolio() {
                   <span className="project-preview-label">Ver imagen <ArrowUpRight size={12} /></span>
                 </a>
                 <div className="project-meta"><span className="project-category">{project.category}</span><span className="concept-tag">{project.kind}</span></div>
-                <div className="project-info"><h3>{project.name}</h3><p>{project.description}</p><div className="project-tech">{project.technologies.map((tech) => <span key={tech}>{tech}</span>)}</div></div>
+                <div className="project-info">
+                  <h3>{project.name}</h3>
+                  <dl className="project-story">
+                    <div><dt>El desafío</dt><dd>{project.challenge}</dd></div>
+                    <div><dt>La solución</dt><dd>{project.solution}</dd></div>
+                    <div><dt>Resultado</dt><dd>{project.result}</dd></div>
+                  </dl>
+                  <div className="project-tech">{project.technologies.map((tech) => <span key={tech}>{tech}</span>)}</div>
+                </div>
               </article>
             </Reveal>
           ))}
@@ -392,9 +464,9 @@ function About() {
         <Reveal>
           <div className="about-copy">
             <span className="eyebrow">Sobre Pixel Pro</span>
-            <h2>La tecnología debe <span className="gradient-text">resolver problemas reales.</span></h2>
-            <p>En Pixel Pro convertimos necesidades de negocio en soluciones digitales funcionales, modernas y diseñadas para crecer.</p>
-            <p>Trabajamos contigo para comprender el desafío, definir el alcance y desarrollar una respuesta digital a la medida.</p>
+            <h2>Construimos tecnología para <span className="gradient-text">tu forma de trabajar.</span></h2>
+            <p>Pixel Pro desarrolla sitios web, sistemas de agendamiento, apps Android y software a medida para negocios y proyectos de distintos tamaños.</p>
+            <p>Conversamos directamente, acordamos una propuesta clara y te acompañamos desde la primera idea hasta la entrega.</p>
           </div>
         </Reveal>
         <Reveal delay={.1}>
@@ -413,18 +485,17 @@ function About() {
 }
 
 const steps = [
-  ["01", "Conversamos sobre tu idea", "Nos cuentas qué tienes en mente y qué necesitas resolver."],
-  ["02", "Analizamos tus necesidades", "Entendemos el contexto y definimos los objetivos."],
-  ["03", "Diseñamos la solución", "Acordamos una propuesta alineada con tu proyecto."],
-  ["04", "Desarrollamos el proyecto", "Construimos la solución definida contigo."],
-  ["05", "Revisamos y entregamos", "Validamos el resultado y coordinamos la entrega."],
+  ["01", "Conversamos", "Nos cuentas qué necesitas resolver y cómo trabajas hoy."],
+  ["02", "Propuesta clara", "Definimos alcance, etapas, plazos y costo antes de comenzar."],
+  ["03", "Diseño y desarrollo", "Construimos y revisamos contigo la solución acordada."],
+  ["04", "Entrega y capacitación", "Te entregamos el proyecto y te mostramos cómo usarlo."],
 ];
 
 function Process() {
   return (
-    <section className="section process-section">
+    <section className="section process-section" id="proceso">
       <div className="container">
-        <Reveal><SectionHeading eyebrow="Cómo trabajamos" title={<>De la idea al siguiente <span className="gradient-text">paso digital.</span></>} description="Un proceso colaborativo para avanzar con claridad desde la primera conversación." /></Reveal>
+        <Reveal><SectionHeading eyebrow="Proceso" title={<>Un proceso simple, <span className="gradient-text">de principio a fin.</span></>} description="Cuatro pasos para avanzar con claridad desde la primera conversación hasta la entrega." /></Reveal>
         <div className="process-grid">
           {steps.map(([number, title, description], index) => (
             <Reveal key={number} delay={index * .06}>
@@ -465,24 +536,39 @@ function FAQ() {
 }
 
 function Contact() {
+  const [copyStatus, setCopyStatus] = useState("");
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(siteConfig.contactEmail);
+      setCopyStatus("Correo copiado.");
+    } catch {
+      setCopyStatus("No se pudo copiar automáticamente. Selecciona y copia el correo.");
+    }
+  }
+
   return (
     <section className="section contact-section" id="contacto">
       <div className="container contact-layout">
         <Reveal>
           <div className="contact-copy">
             <span className="eyebrow">Hablemos</span>
-            <h2>Tu próxima idea <span className="gradient-text">empieza aquí.</span></h2>
-            <p>Cuéntanos qué necesitas y conversemos sobre una solución digital para tu negocio.</p>
+            <h2>Hablemos de <span className="gradient-text">tu proyecto.</span></h2>
+            <p>Cuéntanos qué necesitas resolver y te responderemos en menos de 24 horas hábiles con una orientación clara.</p>
             <a className="contact-channel" href={`https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent("Hola, quiero conversar sobre un proyecto.")}`} target="_blank" rel="noreferrer">
-              <span className="channel-icon"><Mail size={18} /></span>
+              <span className="channel-icon"><MessageCircle size={18} /></span>
               <span><span className="channel-label">WhatsApp Business</span><span className="channel-value">+56 9 2056 8354</span></span>
               <ArrowUpRight size={14} color="var(--cyan)" />
             </a>
             <a className="contact-channel" href={`mailto:${siteConfig.contactEmail}`}>
-              <span className="channel-icon"><MessageCircle size={18} /></span>
+              <span className="channel-icon"><Mail size={18} /></span>
               <span><span className="channel-label">Correo electrónico</span><span className="channel-value">{siteConfig.contactEmail}</span></span>
               <ArrowUpRight size={14} color="var(--cyan)" />
             </a>
+            <button className="text-link copy-email" type="button" onClick={copyEmail}>
+              <Copy size={14} /> Copiar correo
+            </button>
+            {copyStatus && <p className="copy-status" role="status">{copyStatus}</p>}
           </div>
         </Reveal>
         <Reveal delay={.08}><ContactForm /></Reveal>
@@ -496,10 +582,10 @@ function Footer() {
     <footer className="site-footer">
       <div className="container">
         <div className="footer-top">
-          <div className="footer-about"><Logo /><p>Soluciones digitales diseñadas para resolver problemas reales y ayudar a tu negocio a avanzar.<br />Contacto: {siteConfig.contactName}</p></div>
-          <div className="footer-column"><h3>Explora</h3><a href="#servicios">Servicios</a><a href="#portafolio">Portafolio</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a></div>
-          <div className="footer-column"><h3>Servicios</h3><a href="#servicios">Diseño web</a><a href="#soluciones">Agendamiento</a><a href="#servicios">Aplicaciones Android</a><a href="#servicios">Software personalizado</a></div>
-          <div className="footer-column"><h3>Contacto</h3><a href="#contacto">Hablemos de tu proyecto</a><a href="#preguntas">Preguntas frecuentes</a><a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a><span>Chile · Atención digital</span></div>
+          <div className="footer-about"><Logo /><p>Sitios web, agendamiento, apps Android y software a medida para resolver problemas reales.<br />Contacto: {siteConfig.contactName}</p></div>
+          <div className="footer-column"><h3>Explora</h3><a href="#servicios">Servicios</a><a href="#portafolio">Portafolio</a><a href="#proceso">Proceso</a><a href="#preguntas">Preguntas</a></div>
+          <div className="footer-column"><h3>Servicios</h3><a href="#servicios">Diseño web</a><a href="#soluciones">Vuelve · Agendamiento</a><a href="#servicios">Aplicaciones Android</a><a href="#servicios">Software a medida</a></div>
+          <div className="footer-column"><h3>Contacto y redes</h3><a href="#contacto">Cotizar proyecto</a><a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a><span>WhatsApp: +56 9 2056 8354</span><div className="footer-social-placeholder">Redes sociales · Próximamente</div></div>
         </div>
         <div className="footer-bottom"><span>© {new Date().getFullYear()} Pixel Pro. Todos los derechos reservados.</span><a href="/privacidad">Aviso de privacidad</a></div>
       </div>

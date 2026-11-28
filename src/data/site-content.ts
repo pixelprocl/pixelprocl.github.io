@@ -9,44 +9,59 @@ import {
 export const services: {
   number: string;
   title: string;
+  audience: string;
   description: string;
   features: string[];
+  reference: string;
+  cta: string;
   icon: LucideIcon;
   id: string;
 }[] = [
   {
     number: "01",
     title: "Diseño y desarrollo web",
+    audience: "Emprendedores, profesionales independientes y pymes.",
     description:
-      "Sitios web modernos y adaptables que presentan tu negocio con claridad y convierten visitas en conversaciones.",
-    features: ["Diseño responsive", "Rendimiento y SEO técnico", "Sitios a medida"],
+      "Sitios rápidos y adaptables, pensados para presentar tu negocio y convertir visitas en conversaciones.",
+    features: ["Diseño adaptable", "Estructura enfocada en conversión", "Velocidad, SEO técnico y WhatsApp"],
+    reference: "Proyectos desde $180.000 CLP · Pago único",
+    cta: "Cotizar sitio web",
     icon: AppWindow,
     id: "web",
   },
   {
     number: "02",
-    title: "Sistemas de agendamiento",
+    title: "Sistemas de agendamiento (Vuelve)",
+    audience: "Estética, terapeutas, barberías, consultas y servicios por hora.",
     description:
-      "Organiza reservas, clientes y horas con un sistema pensado para la manera en que funciona tu negocio.",
-    features: ["Reservas y horarios", "Gestión de clientes", "Panel administrativo"],
+      "Catálogo editable desde Google Sheets, registro automático y sincronización con Google Calendar, sin mensualidades de plataformas externas.",
+    features: ["Catálogo editable en Sheets", "Reservas registradas automáticamente", "Google Calendar sincronizado"],
+    reference: "Planes desde $200.000 CLP · Pago único",
+    cta: "Ver planes de Vuelve",
     icon: CalendarDays,
     id: "agendamiento",
   },
   {
     number: "03",
     title: "Aplicaciones Android",
+    audience: "Negocios, equipos en terreno o creadores que necesitan una app o validar una idea.",
     description:
-      "Aplicaciones personalizadas y prototipos funcionales para llevar tus servicios e ideas al entorno móvil.",
-    features: ["Experiencias móviles", "Prototipos funcionales", "Soluciones específicas"],
+      "Aplicaciones funcionales y prototipos reales para resolver tareas desde el celular.",
+    features: ["Interfaz para el uso diario", "Conexión con datos, planillas o sistemas", "APK listo para instalar y acompañamiento"],
+    reference: "Cotización según alcance y funcionalidades",
+    cta: "Cotizar app Android",
     icon: AppWindow,
     id: "android",
   },
   {
     number: "04",
-    title: "Software personalizado",
+    title: "Software y automatización a medida",
+    audience: "Empresas y proyectos con tareas repetitivas, inventario o flujos manuales.",
     description:
-      "Herramientas digitales que simplifican tareas, conectan procesos y responden a necesidades concretas.",
-    features: ["Sistemas internos", "Automatización", "Integración de procesos"],
+      "Herramientas digitales para ordenar procesos y reducir trabajo manual, construidas según tu operación.",
+    features: ["Paneles de administración y bases de datos", "Automatización de flujos", "Arquitectura que puede crecer por etapas"],
+    reference: "Cotización según alcance y módulos",
+    cta: "Contar mi necesidad",
     icon: Workflow,
     id: "software",
   },
@@ -57,9 +72,10 @@ export const projects = [
     number: "01",
     name: "NA Másoterapeuta",
     category: "Sistema de agendamiento",
-    kind: "Proyecto de cliente",
-    description:
-      "Sistema de reservas que muestra los servicios desde Google Sheets y agrega las horas agendadas al Google Calendar.",
+    kind: "Proyecto activo",
+    challenge: "Coordinar horas manualmente y actualizar los servicios a mano.",
+    solution: "Catálogo de servicios editable en Google Sheets y reservas conectadas con Google Calendar.",
+    result: "Servicios y reservas se gestionan desde herramientas familiares, con la agenda centralizada.",
     technologies: ["Google Sheets", "Google Calendar", "Agendamiento"],
     visual: "calendar",
     image: "/images/projects/na-masoterapeuta.png",
@@ -67,75 +83,72 @@ export const projects = [
   },
   {
     number: "02",
+    name: "Casa Agurto",
+    category: "Sitio web y plataforma de gestión",
+    kind: "En desarrollo",
+    challenge: "Un fabricante chileno de palos de golf necesita presentar su catálogo y ordenar su gestión interna.",
+    solution: "Plataforma web a medida con catálogo, contacto comercial, base de datos y gestión de rifas propia.",
+    result: "En desarrollo: una plataforma que reúne la presentación comercial y la gestión interna.",
+    technologies: ["Catálogo web", "Gestión interna", "Rifas"],
+    visual: "website",
+    image: "/images/projects/casa-agurto.png",
+    imageAlt: "Diseño de Casa Agurto, empresa chilena dedicada a fabricar palos de golf.",
+  },
+  {
+    number: "03",
     name: "Random Dungeon",
     category: "Aplicación Android",
-    kind: "Aplicación de juego de mesa",
-    description:
-      "Aplicación para partidas de juego de mesa: gestiona jugadores y enemigos, registra puntos de vida y conserva el historial.",
+    kind: "Aplicación Android",
+    challenge: "Llevar el control de una partida de rol o juegos de mesa sin interrumpir el juego.",
+    solution: "Aplicación para gestionar jugadores, enemigos, puntos de vida e historial durante la partida.",
+    result: "La información de la partida queda organizada y accesible desde un dispositivo Android.",
     technologies: ["Android", "Gestión de partidas", "Historial"],
     visual: "mobile",
     image: "/images/projects/random-dungeon.png",
     imageAlt: "Captura de Random Dungeon mostrando enemigos, jugadores y puntos de vida.",
   },
-  {
-    number: "03",
-    name: "Casa Agurto",
-    category: "Sitio web y plataforma de gestión",
-    kind: "Proyecto en desarrollo",
-    description:
-      "Proyecto para una empresa chilena que desarrolla y fabrica palos de golf. Contempla contacto para ventas, administración, rifas y base de datos.",
-    technologies: ["Sitio web", "Panel autoadministrable", "Rifas"],
-    visual: "website",
-    image: "/images/projects/casa-agurto.png",
-    imageAlt: "Diseño de Casa Agurto, empresa chilena dedicada a fabricar palos de golf.",
-  },
 ];
 
 export const faqs = [
   {
-    question: "¿Qué tipo de páginas web desarrollan?",
+    question: "¿Qué tipo de proyectos desarrollan?",
     answer:
-      "Creamos sitios corporativos, informativos, landing pages y experiencias web personalizadas. No ofrecemos tiendas online ni carritos de compra.",
+      "Desarrollamos sitios corporativos, landing pages, sistemas de agendamiento, aplicaciones Android y plataformas de gestión o catálogos a medida. No nos enfocamos en tiendas online tradicionales de carrito masivo con pasarelas estándar, como Shopify o WooCommerce.",
   },
   {
-    question: "¿Desarrollan sistemas personalizados?",
+    question: "¿Cuánto se demora un proyecto?",
     answer:
-      "Sí. Podemos desarrollar sistemas internos, herramientas de gestión y automatizaciones según los procesos y necesidades de tu negocio.",
+      "Una landing page o un sistema Vuelve suele tomar entre 5 y 10 días hábiles desde que recibimos la información necesaria. Los proyectos a medida y las apps Android se planifican por etapas según su alcance.",
   },
   {
-    question: "¿Puedo solicitar cambios a un proyecto?",
+    question: "¿Hay mensualidades para Pixel Pro?",
     answer:
-      "Sí. Los ajustes y su alcance se conversan de acuerdo con los requerimientos del proyecto.",
+      "No. El desarrollo se paga una sola vez. El dominio y el hosting se contratan aparte, directamente por ti y a tu nombre; no son mensualidades para Pixel Pro.",
   },
   {
-    question: "¿Cuánto demora el desarrollo?",
+    question: "¿Cómo funciona Vuelve?",
     answer:
-      "El plazo depende del alcance, las funcionalidades y los materiales del proyecto. Lo definimos al revisar tus necesidades.",
+      "Tus clientes revisan tus servicios y solicitan una hora desde tu web. El catálogo se edita en Google Sheets y las solicitudes quedan registradas allí; según el plan, también se sincronizan con Google Calendar. Vuelve tiene tres planes desde $200.000 CLP, con pago único y sin comisiones por reserva.",
   },
   {
-    question: "¿Cómo funciona el sistema de agendamiento?",
+    question: "¿Qué necesito para empezar?",
     answer:
-      "Se adapta a cómo atiende tu negocio e incluye gestión de reservas y horas. Vuelve es nuestro sistema de agendamiento: una web con reservas conectada a tu Google Sheets y Google Calendar. Parte desde $200.000 CLP en pago único, con tres planes (Inicio, Agenda y Completo); mira la sección Planes.",
-  },
-  {
-    question: "¿Qué pago aparte del sistema?",
-    answer:
-      "El dominio y el hosting los contratas tú, a tu nombre, y te acompañamos en el proceso. Como referencia, el dominio .cl ronda los $11.800 al año y el hosting compartido entre $64.000 y $76.000 al año (valores con IVA que varían según el proveedor).",
+      "Cuéntanos qué hace tu negocio, qué te gustaría resolver y qué resultado buscas. Si ya tienes textos, imágenes o referencias, puedes compartirlos; si no, te orientamos sobre lo que hace falta.",
   },
   {
     question: "¿Qué pasa después de la entrega?",
     answer:
-      "Incluimos un mes de mantenimiento y cambios sin costo. Pasado ese mes, los cambios y ajustes se cotizan según lo que necesites.",
+      "Tienes 30 días de soporte y ajustes posteriores a la entrega. Después de ese período, conversamos y cotizamos cualquier nuevo cambio según lo que necesites.",
   },
   {
-    question: "¿Qué necesito para comenzar?",
+    question: "¿Cuánto cuestan el dominio y el hosting?",
     answer:
-      "Cuéntanos qué hace tu negocio, qué necesitas resolver y qué resultado buscas. Con esa información podemos conversar sobre el alcance adecuado.",
+      "Como referencia, un dominio .cl cuesta cerca de $11.800 al año y el hosting entre $64.000 y $76.000 al año, con IVA. El valor varía según proveedor; quedan a tu nombre y te acompañamos al contratarlos.",
   },
   {
     question: "¿Cómo puedo solicitar una cotización?",
     answer:
-      "Escríbenos mediante el formulario o WhatsApp y describe brevemente tu idea. Te contactaremos para conversar sobre lo que necesitas.",
+      "Completa el formulario de contacto y se abrirá WhatsApp con tu mensaje preparado, o escríbenos directamente al correo. Te responderemos en menos de 24 horas hábiles.",
   },
 ];
 
@@ -181,7 +194,7 @@ export const plans: {
     tagline: "Para fidelizar y conocer a tus clientes.",
     features: [
       "Todo lo del plan Agenda",
-      "Puntos de fidelización y ficha de clientes en planilla",
+      "Puntos de fidelización y ficha de clientes en planilla (módulo en desarrollo; consulta disponibilidad)",
       "Una sección adicional a elección",
       "Videollamada de capacitación de 60 minutos",
     ],
