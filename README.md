@@ -39,6 +39,18 @@ Abre [http://localhost:3000](http://localhost:3000).
 
 El portafolio contiene tres proyectos proporcionados por Pixel Pro. Casa Agurto está indicado como proyecto en desarrollo. La sección de agendamiento comercial mantiene el precio definido de **$500.000 CLP** y su calendario es solo demostrativo: no crea ni almacena reservas.
 
+## Demos para clientes
+
+GitHub Pages no ofrece autenticación, backend ni almacenamiento privado. Por eso, esta alternativa no incluye un panel para subir demos: cada demo se agrega manualmente al repositorio y se publica con el sitio. Las demos no aparecen en la navegación ni en el sitemap, pero **cualquier persona que tenga el enlace puede abrirlas**. No incluyas información confidencial ni datos personales de clientes.
+
+1. Crea una carpeta para la demo, por ejemplo `public/demos/cliente-nombre/`.
+2. Copia dentro los archivos de la demo, incluyendo un `index.html` y sus recursos. Para empezar desde una página vacía, copia `templates/demos/index.html`.
+3. En el HTML, cambia el título y el contenido. Mantén la etiqueta `noindex` para pedir a los buscadores que no indexen la demo; esto no es una medida de seguridad.
+4. Publica los cambios en `main`. La URL será `https://pixelprocl.github.io/demos/cliente-nombre/`.
+5. Envía ese enlace directamente al cliente. No hay un listado público de demos.
+
+Para tener un panel privado real con acceso exclusivo, carga de archivos y enlaces protegidos, hay que migrar desde GitHub Pages a un servicio con backend y autenticación.
+
 ## Formulario de contacto
 
 GitHub Pages sirve sitios estáticos y no ejecuta Route Handlers ni servicios backend de Next.js. Por eso, el formulario valida los campos en el navegador y abre WhatsApp con el texto preparado. La consulta **no se envía hasta que la persona la confirme en WhatsApp**. También se ofrece un enlace directo al correo publicado en el sitio.
