@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#14100d">
+<title>Barbershop Elegance · Reserva tu hora online</title>
+<meta name="claude:search" content="Página de una barbería llamada Barbershop Elegance con servicios de corte, barba y afeitado, y un formulario para solicitar hora online. La persona elige servicio, día y hora, y ve cómo llegaría la solicitud al panel del dueño en una planilla y un calendario. Estilo oscuro con dorado y un poste de barbero. También conocida como demo de web de reservas para barbería.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:inherit}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light dark;--bg:#f4efe6;--sf:#fff;--ink:#17120e;--mut:#6b6055;--gold:#7a5218;--ln:#ddd2c0;--ok:#2f7d4f;--wn:#c76a12;--bd:#14100d;--bi:#f4efe6;--ac:#d4a24c}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0c0a;--sf:#1a1511;--ink:#f1eadf;--mut:#a79a8a;--gold:#d4a24c;--ln:#2e251d}}
+:root[data-theme="dark"]{--bg:#0f0c0a;--sf:#1a1511;--ink:#f1eadf;--mut:#a79a8a;--gold:#d4a24c;--ln:#2e251d}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bd);z-index:30}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+.rb{background:var(--ac);color:#17120e;text-align:center;font:600 14px/1.4 Inter,sans-serif;padding:9px 14px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--bd);color:var(--bi)}
+.nav{display:flex;align-items:center;gap:22px;height:66px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--bi);text-decoration:none;font:600 22px/1 Oswald,Impact,sans-serif;letter-spacing:.14em}
+.logo svg{width:30px;height:30px;stroke:var(--ac);fill:none;stroke-width:1.8;stroke-linecap:round}
+.logo small{display:block;font:500 10px Inter,sans-serif;letter-spacing:.42em;color:var(--ac);margin-top:5px}
+nav{margin-left:auto;display:flex;gap:24px}
+nav a{color:var(--bi);text-decoration:none;font-size:15px;opacity:.85}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border:0;border-radius:999px;background:var(--ac);color:#17120e;font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.sm{min-height:40px;padding:0 18px;font-size:14px}
+.btn.gh{background:transparent;color:var(--bi);box-shadow:inset 0 0 0 1.5px var(--ac)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.hero{background:radial-gradient(60% 90% at 85% 0,rgba(212,162,76,.3),transparent 65%),var(--bd);color:var(--bi);padding:clamp(44px,8vw,96px) 0 clamp(44px,8vw,90px)}
+.hg{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.ey{font:500 13px Inter,sans-serif;letter-spacing:.3em;color:var(--ac);text-transform:uppercase}
+h1{font:600 clamp(40px,7vw,78px)/1.02 Oswald,Impact,sans-serif;text-transform:uppercase;margin:14px 0 18px}
+h1 em{display:block;font:italic 500 .62em/1.25 "Playfair Display",Georgia,serif;text-transform:none;color:var(--ac)}
+.lead{font-size:clamp(17px,2.2vw,20px);max-width:34em;opacity:.9;margin:0}
+.cr{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}
+.tr{display:flex;flex-wrap:wrap;gap:8px 24px;padding:0;margin:0;list-style:none;font-size:15px;opacity:.88}
+.tr li::before{content:"✓ ";color:var(--ac)}
+.pw{display:flex;justify-content:center}
+.pole{width:clamp(76px,12vw,110px);height:clamp(220px,34vw,380px);border-radius:60px;background:repeating-linear-gradient(-45deg,#c8352f 0 20px,#f4efe6 20px 40px,#2a4f9e 40px 60px,#f4efe6 60px 80px);box-shadow:inset 8px 0 14px rgba(255,255,255,.25),inset -10px 0 16px rgba(0,0,0,.35),0 0 0 6px var(--ac),0 30px 70px rgba(0,0,0,.6)}
+.sec{padding-block:clamp(56px,8vw,96px)}
+h2{font:600 clamp(30px,5vw,46px)/1.1 Oswald,Impact,sans-serif;text-transform:uppercase;margin:0 0 10px}
+.sub{color:var(--mut);margin:0 0 32px;max-width:40em}
+.mut{color:var(--mut)}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:22px}
+.card h3{font:600 22px Oswald,Impact,sans-serif;letter-spacing:.03em;margin:0 0 6px;text-transform:uppercase}
+.card p{margin:0}
+.pr{display:flex;align-items:baseline;justify-content:space-between;margin:14px 0}
+.pr b{font:600 28px Oswald,Impact,sans-serif;color:var(--gold)}
+.pr span{color:var(--mut);font-size:14px}
+.card .btn{width:100%}
+.bk{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 20px}
+legend{font:600 15px Inter,sans-serif;margin-bottom:10px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:grid;gap:6px;font-size:15px;font-weight:500}
+input{min-height:48px;border:1px solid var(--ln);border-radius:12px;padding:0 14px;background:var(--bg);color:var(--ink);font:400 16px Inter,sans-serif;width:100%}
+.er{color:#c0392b;min-height:1.5em;margin:10px 0 0;font-size:15px}
+.fn{font-size:14px;color:var(--mut);margin:12px 0 0}
+.ok{display:none;margin-top:16px;padding:16px;border-radius:14px;background:rgba(47,125,79,.14);border:1px solid var(--ok)}
+.ok.on{display:block}
+.op{background:var(--bd);color:var(--bi);border-radius:18px;padding:22px}
+.op h3{font:600 22px Oswald,Impact,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin:0}
+.op .mut{color:#a79a8a;font-size:14px;margin:4px 0 16px}
+.pn{background:rgba(255,255,255,.06);border-radius:14px;padding:14px;margin-bottom:14px;overflow-x:auto}
+.pn>b{display:block;font-size:14px;color:var(--ac);margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.1);white-space:nowrap}
+th{color:#a79a8a;font-weight:500}
+.st{padding:2px 9px;border-radius:999px;font-size:13px}
+.st.c{background:rgba(47,125,79,.35)}
+.st.p{background:rgba(199,106,18,.4)}
+tr.nw td{background:rgba(212,162,76,.18)}
+ul{list-style:none;margin:0;padding:0}
+li.ev{display:flex;gap:10px;align-items:center;padding:6px 0;font-size:14px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.dot.c{background:#3fa56a}
+.dot.p{background:var(--wn)}
+.ev time{margin-left:auto;color:#a79a8a;white-space:nowrap}
+.cta{background:var(--bd);color:var(--bi);text-align:center;padding:clamp(56px,8vw,90px) 20px}
+.cta p{max-width:36em;margin:0 auto 24px;opacity:.9}
+footer{background:var(--bd);color:#a79a8a;text-align:center;padding:22px 20px;font-size:14px;border-top:1px solid rgba(255,255,255,.1)}
+@media(max-width:860px){.hg,.bk{grid-template-columns:1fr}.pole{height:190px;width:72px}}
+@media(max-width:700px){nav{display:none}.nav{justify-content:space-between}}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body id="top">
+<div class="rb">Demo creada por Pixel Pro para Barbershopelegance2021 · servicios, precios y horarios de ejemplo</div>
+<header>
+  <div class="w nav">
+    <a class="logo" href="#top" aria-label="Barbershop Elegance, inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg><span>ELEGANCE<small>BARBERSHOP</small></span></a>
+    <nav aria-label="Principal"><a href="#servicios">Servicios</a><a href="#reservar">Reservar</a></nav>
+    <a class="btn sm" href="#reservar">Reservar hora</a>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="w hg">
+      <div>
+        <div class="ey">Barbershop · Reserva online</div>
+        <h1>Estilo clásico.<em>Reserva en un minuto.</em></h1>
+        <p class="lead">Corte, barba y afeitado con toalla caliente. Elige tu servicio, tu día y tu hora, y te confirmamos por WhatsApp.</p>
+        <div class="cr"><a class="btn" href="#reservar">Reservar mi hora</a><a class="btn gh" href="#servicios">Ver servicios</a></div>
+        <ul class="tr"><li>Reserva online</li><li>Confirmación por WhatsApp</li><li>Sin mensajes de ida y vuelta</li></ul>
+      </div>
+      <div class="pw" aria-hidden="true"><div class="pole"></div></div>
+    </div>
+  </section>
+
+  <section id="servicios" class="w sec">
+    <h2>Lo que hacemos por tu estilo</h2>
+    <p class="sub">Precios de ejemplo. En tu versión se editan desde una planilla de Google, sin tocar código.</p>
+    <div class="gr" id="sv"></div>
+  </section>
+
+  <section id="reservar" class="w sec">
+    <h2>Reserva tu hora</h2>
+    <p class="sub">Así de simple para tus clientes, y así de ordenado para ti.</p>
+    <div class="bk">
+      <form id="f" class="card" novalidate>
+        <fieldset><legend>1 · Servicio</legend><div class="chips" id="cs"></div></fieldset>
+        <fieldset><legend>2 · Día</legend><div class="chips" id="cd"></div></fieldset>
+        <fieldset><legend>3 · Hora</legend><div class="chips" id="ch"></div></fieldset>
+        <div class="row">
+          <label>Nombre<input id="n" autocomplete="name" placeholder="Tu nombre"></label>
+          <label>WhatsApp<input id="t" inputmode="tel" autocomplete="tel" placeholder="+56 9 1234 5678"></label>
+        </div>
+        <p id="er" class="er" role="alert"></p>
+        <button class="btn" type="submit">Solicitar hora</button>
+        <p class="fn">Te confirmamos por WhatsApp. En esta demo no se envía ningún dato.</p>
+        <div id="ok" class="ok" role="status"></div>
+      </form>
+      <aside class="op" aria-label="Vista del dueño">
+        <h3>Así le llega a tu negocio</h3>
+        <p class="mut">Vista del dueño · datos de ejemplo</p>
+        <div class="pn"><b>Planilla de reservas (Google Sheets)</b>
+          <table><thead><tr><th>Día y hora</th><th>Cliente</th><th>Servicio</th><th>Estado</th></tr></thead><tbody id="tb"></tbody></table>
+        </div>
+        <div class="pn"><b>Calendario (Google Calendar)</b><ul id="cl"></ul></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="w">
+      <h2>¿Te gustó? Esta es tu web con reservas</h2>
+      <p>Con tu marca, tus servicios y tus colores. Plan Inicio desde $200.000, pago único; plan Agenda $350.000, con evento automático en tu calendario. El dominio y el hosting los contratas tú, a tu nombre, y te acompañamos. Incluye un mes de mantenimiento.</p>
+      <a class="btn" href="https://wa.me/56920568354?text=Hola%2C%20vi%20la%20demo%20de%20Barbershop%20Elegance%20y%20quiero%20una%20web%20con%20reservas%20para%20mi%20negocio">Quiero mi web con reservas</a>
+    </div>
+  </section>
+</main>
+<footer>Demo creada por Pixel Pro para Barbershopelegance2021 · Servicios, precios, horarios y clientes son datos de ejemplo.</footer>
+<script>
+const $=s=>document.querySelector(s),CLP=n=>'$'+n.toLocaleString('es-CL'),
+mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},
+S=[{id:0,n:'Corte clásico',p:12000,m:45,d:'Corte a tijera o máquina, con lavado y peinado.'},
+{id:1,n:'Corte + barba',p:18000,m:60,d:'El corte clásico más perfilado y arreglo de barba.'},
+{id:2,n:'Perfilado de barba',p:8000,m:30,d:'Líneas limpias y barba pareja, con aceite y toalla tibia.'},
+{id:3,n:'Afeitado con toalla caliente',p:10000,m:30,d:'Afeitado tradicional con toalla caliente y navaja.'},
+{id:4,n:'Corte niño',p:9000,m:30,d:'Corte para menores de 12 años, rápido y prolijo.'},
+{id:5,n:'Pack Elegance',p:22000,m:75,d:'Corte, barba y afeitado en una sola visita.'}],
+DN=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],
+HS=['10:00','11:00','12:00','13:00','15:00','16:00','17:00','18:00','19:00'],
+days=[...Array(7)].map((_,i)=>{const x=new Date();x.setDate(x.getDate()+i);return x}),
+key=x=>x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate(),
+busy=(k,h)=>[...k+h].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,7)%4===0,
+rows=[{d:'Hoy',h:'17:00',n:'Matías R.',s:'Corte + barba',c:1},{d:'Mañana',h:'11:00',n:'Felipe A.',s:'Corte clásico',c:1}];
+let sv=0,dy=null,hr=null;
+function chips(el,items,cur,on){el.replaceChildren(...items.map(it=>{const b=mk('button','chip',it.t);b.type='button';b.disabled=!!it.x;b.setAttribute('aria-pressed',String(it.v===cur));b.onclick=()=>on(it.v);return b}))}
+function draw(){
+  chips($('#cs'),S.map(s=>({t:s.n+' · '+CLP(s.p),v:s.id})),sv,v=>{sv=v;draw()});
+  chips($('#cd'),days.map((x,i)=>({t:DN[x.getDay()]+' '+x.getDate(),v:i,x:x.getDay()===0})),dy,v=>{dy=v;hr=null;draw()});
+  const now=new Date();
+  chips($('#ch'),HS.map(h=>({t:h,v:h,x:dy===null||busy(key(days[dy]),h)||(dy===0&&+h.slice(0,2)<=now.getHours())})),hr,v=>{hr=v;draw()});
+}
+function paint(){
+  const tb=$('#tb'),cl=$('#cl');tb.replaceChildren();cl.replaceChildren();
+  rows.forEach(r=>{
+    const tr=mk('tr',r.nw?'nw':'');
+    [r.d+' '+r.h,r.n,r.s].forEach(t=>tr.append(mk('td','',t)));
+    const td=mk('td');td.append(mk('span','st '+(r.c?'c':'p'),r.c?'Confirmada':'Por confirmar'));tr.append(td);tb.append(tr);
+    const li=mk('li','ev');
+    li.append(mk('i','dot '+(r.c?'c':'p')),mk('span','',(r.c?'':'[Por confirmar] ')+r.s+' — '+r.n),mk('time','',r.h));
+    cl.append(li);
+  });
+}
+S.forEach(s=>{
+  const c=mk('article','card'),p=mk('div','pr'),b=mk('button','btn','Reservar');
+  c.append(mk('h3','',s.n),mk('p','mut',s.d));
+  p.append(mk('b','',CLP(s.p)),mk('span','',s.m+' min'));
+  b.type='button';b.onclick=()=>{sv=s.id;draw();$('#reservar').scrollIntoView({behavior:'smooth'})};
+  c.append(p,b);$('#sv').append(c);
+});
+$('#f').onsubmit=e=>{
+  e.preventDefault();
+  const n=$('#n').value.trim(),t=$('#t').value.replace(/\D/g,''),er=$('#er');
+  if(dy===null||hr===null){er.textContent='Elige el día y la hora de tu visita.';return}
+  if(n.length<2){er.textContent='Escribe tu nombre.';return}
+  if(t.length<8){er.textContent='Escribe un WhatsApp válido para confirmarte la hora.';return}
+  er.textContent='';
+  const s=S[sv],x=days[dy];
+  rows.forEach(r=>delete r.nw);
+  rows.unshift({d:dy===0?'Hoy':DN[x.getDay()]+' '+x.getDate(),h:hr,n:n,s:s.n,c:0,nw:1});
+  paint();
+  const ok=$('#ok');
+  ok.textContent='¡Listo, '+n.split(' ')[0]+'! Solicitamos tu '+s.n+' para el '+DN[x.getDay()]+' '+x.getDate()+' a las '+hr+'. Te confirmamos por WhatsApp. Mira a la derecha cómo le llega al negocio.';
+  ok.classList.add('on');hr=null;draw();
+};
+draw();paint();
+</script>
+</body>
+</html>

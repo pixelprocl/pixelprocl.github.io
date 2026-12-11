@@ -41,7 +41,7 @@ El portafolio contiene tres proyectos proporcionados por Pixel Pro. Casa Agurto 
 
 ## Demos para clientes
 
-GitHub Pages no ofrece autenticación, backend ni almacenamiento privado. Por eso, esta alternativa no incluye un panel para subir demos: cada demo se agrega manualmente al repositorio y se publica con el sitio. Las demos no aparecen en la navegación ni en el sitemap, pero **cualquier persona que tenga el enlace puede abrirlas**. No incluyas información confidencial ni datos personales de clientes.
+GitHub Pages no ofrece autenticación, backend ni almacenamiento privado. Por eso, esta alternativa no incluye un panel para subir demos: cada demo se agrega manualmente al repositorio y se publica con el sitio. `templates/demos/` contiene archivos fuente y no se publica; el sitio solo sirve los archivos que estén en `public/demos/`. Las demos no aparecen en la navegación ni en el sitemap, pero **cualquier persona que tenga el enlace puede abrirlas**. No incluyas información confidencial ni datos personales de clientes.
 
 1. Crea una carpeta para la demo, por ejemplo `public/demos/cliente-nombre/`.
 2. Copia dentro los archivos de la demo, incluyendo un `index.html` y sus recursos. Para empezar desde una página vacía, copia `templates/demos/index.html`.
