@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0a0908">
+<title>Payacán Tattoo Academy · Aprende el oficio del tatuaje</title>
+<meta name="claude:search" content="Página de una academia de tatuaje llamada Payacán Tattoo Academy con programas de formación, una sección del método de enseñanza y un formulario para agendar una visita. La persona elige programa, día y hora, y ve cómo llegaría la solicitud al panel del dueño en una planilla y un calendario. Estilo oscuro y elegante con dorado. También conocida como demo de web de reservas para escuela de tatuaje.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:inherit}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light dark;--bg:#f3ede1;--sf:#fff;--ink:#1a1612;--mut:#675d50;--gold:#7d5a1c;--ln:#dcd0bb;--ok:#2f7d4f;--wn:#c76a12;--bd:#0a0908;--bi:#f2ead9;--ac:#c8a35a}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0a08;--sf:#16120e;--ink:#efe7d6;--mut:#a89c8a;--gold:#c8a35a;--ln:#2b231a}}
+:root[data-theme="dark"]{--bg:#0c0a08;--sf:#16120e;--ink:#efe7d6;--mut:#a89c8a;--gold:#c8a35a;--ln:#2b231a}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 Inter,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bd);z-index:30}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+.rb{background:var(--ac);color:#17120e;text-align:center;font:600 14px/1.4 Inter,sans-serif;padding:9px 14px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--bd);color:var(--bi);border-bottom:1px solid rgba(200,163,90,.25)}
+.nav{display:flex;align-items:center;gap:22px;height:70px}
+.logo{display:flex;align-items:center;gap:12px;color:var(--bi);text-decoration:none;font:600 24px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.3em}
+.emb{display:block;width:24px;height:44px;background:var(--ac);-webkit-mask:url("__EMB__") center/contain no-repeat;mask:url("__EMB__") center/contain no-repeat}
+.logo small{display:block;font:500 10px Inter,sans-serif;letter-spacing:.38em;color:var(--ac);margin-top:6px}
+nav{margin-left:auto;display:flex;gap:26px}
+nav a{color:var(--bi);text-decoration:none;font-size:15px;opacity:.85}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border:0;border-radius:2px;background:var(--ac);color:#17120e;font:600 15px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(200,163,90,.3)}
+.btn.sm{min-height:40px;padding:0 18px;font-size:13px}
+.btn.gh{background:transparent;color:var(--bi);box-shadow:inset 0 0 0 1.5px var(--ac)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.hero{background:radial-gradient(55% 80% at 80% 30%,rgba(200,163,90,.2),transparent 70%),var(--bd);color:var(--bi);padding:clamp(44px,8vw,96px) 0}
+.hg{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.ey{font:500 13px Inter,sans-serif;letter-spacing:.34em;color:var(--ac);text-transform:uppercase}
+h1{font:600 clamp(42px,7vw,80px)/1.02 "Cormorant Garamond",Georgia,serif;margin:16px 0 20px}
+h1 em{display:block;font-style:italic;font-weight:500;color:var(--ac)}
+.lead{font-size:clamp(17px,2.2vw,20px);max-width:33em;opacity:.9;margin:0}
+.cr{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0}
+.tr{display:flex;flex-wrap:wrap;gap:8px 24px;padding:0;margin:0;list-style:none;font-size:15px;opacity:.88}
+.tr li::before{content:"◆ ";color:var(--ac);font-size:11px}
+.lg{border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px rgba(200,163,90,.5),0 30px 80px rgba(0,0,0,.7),0 0 90px rgba(200,163,90,.14);max-width:470px;margin-left:auto}
+.lg img{display:block;width:100%;height:auto}
+.sec{padding-block:clamp(56px,8vw,96px)}
+.hd{text-align:center;margin-bottom:38px}
+h2{font:600 clamp(28px,4.4vw,42px)/1.15 "Cormorant Garamond",Georgia,serif;letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px}
+.hd h2::after{content:"◆";display:block;color:var(--gold);font-size:12px;margin-top:12px;letter-spacing:0}
+.sub{color:var(--mut);margin:0 auto;max-width:38em}
+.mut{color:var(--mut)}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:6px;padding:24px}
+.card h3{font:600 26px/1.15 "Cormorant Garamond",Georgia,serif;margin:0 0 8px}
+.card p{margin:0}
+.lv{display:inline-block;font:500 13px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);padding:2px 12px;margin-bottom:14px}
+.pr{display:flex;align-items:baseline;justify-content:space-between;margin:16px 0}
+.pr b{font:600 30px "Cormorant Garamond",Georgia,serif;color:var(--gold)}
+.pr span{color:var(--mut);font-size:14px}
+.card .btn{width:100%}
+.nm{font:600 46px/1 "Cormorant Garamond",Georgia,serif;color:var(--gold);margin-bottom:10px}
+.bk{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 20px}
+legend{font:600 15px Inter,sans-serif;margin-bottom:10px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 14px;border-radius:4px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:grid;gap:6px;font-size:15px;font-weight:500}
+input{min-height:48px;border:1px solid var(--ln);border-radius:4px;padding:0 14px;background:var(--bg);color:var(--ink);font:400 16px Inter,sans-serif;width:100%}
+.er{color:#c0392b;min-height:1.5em;margin:10px 0 0;font-size:15px}
+.fn{font-size:14px;color:var(--mut);margin:12px 0 0}
+.ok{display:none;margin-top:16px;padding:16px;border-radius:4px;background:rgba(47,125,79,.14);border:1px solid var(--ok)}
+.ok.on{display:block}
+.op{background:var(--bd);color:var(--bi);border:1px solid rgba(200,163,90,.3);border-radius:6px;padding:22px}
+.op h3{font:600 24px "Cormorant Garamond",Georgia,serif;letter-spacing:.1em;text-transform:uppercase;margin:0}
+.op .mut{color:#a89c8a;font-size:14px;margin:4px 0 16px}
+.pn{background:rgba(255,255,255,.06);border-radius:4px;padding:14px;margin-bottom:14px;overflow-x:auto}
+.pn>b{display:block;font-size:14px;color:var(--ac);margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.1);white-space:nowrap}
+th{color:#a89c8a;font-weight:500}
+.st{padding:2px 9px;border-radius:999px;font-size:13px}
+.st.c{background:rgba(47,125,79,.35)}
+.st.p{background:rgba(199,106,18,.4)}
+tr.nw td{background:rgba(200,163,90,.18)}
+ul{list-style:none;margin:0;padding:0}
+li.ev{display:flex;gap:10px;align-items:center;padding:6px 0;font-size:14px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.dot.c{background:#3fa56a}
+.dot.p{background:var(--wn)}
+.ev time{margin-left:auto;color:#a89c8a;white-space:nowrap}
+.cta{background:radial-gradient(60% 100% at 50% 0,rgba(200,163,90,.18),transparent 70%),var(--bd);color:var(--bi);text-align:center;padding:clamp(56px,8vw,90px) 20px}
+.cta p{max-width:36em;margin:0 auto 26px;opacity:.9}
+footer{background:var(--bd);color:#a89c8a;text-align:center;padding:22px 20px;font-size:14px;border-top:1px solid rgba(200,163,90,.2)}
+@media(max-width:860px){.hg,.bk{grid-template-columns:1fr}.lg{margin:0 auto}}
+@media(max-width:700px){nav{display:none}.nav{justify-content:space-between}.logo{letter-spacing:.2em;font-size:21px}}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body id="top">
+<div class="rb">Demo creada por Pixel Pro para Payacán Tattoo Academy · programas, precios y horarios de ejemplo</div>
+<header>
+  <div class="w nav">
+    <a class="logo" href="#top" aria-label="Payacán Tattoo Academy, inicio"><span class="emb" aria-hidden="true"></span><span>PAYACÁN<small>TATTOO ACADEMY</small></span></a>
+    <nav aria-label="Principal"><a href="#programas">Programas</a><a href="#metodo">Método</a><a href="#visita">Agendar visita</a></nav>
+    <a class="btn sm" href="#visita">Agendar visita</a>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="w hg">
+      <div>
+        <div class="ey">Formación profesional de tatuaje</div>
+        <h1>El oficio del tatuaje,<em>enseñado con arte.</em></h1>
+        <p class="lead">Programas prácticos para dominar la técnica, trabajar con bioseguridad y construir tu propio estilo, con acompañamiento cercano. Agenda una visita y conoce la academia.</p>
+        <div class="cr"><a class="btn" href="#visita">Agendar visita</a><a class="btn gh" href="#programas">Ver programas</a></div>
+        <ul class="tr"><li>Práctica guiada</li><li>Bioseguridad primero</li><li>Portafolio propio</li></ul>
+      </div>
+      <div class="lg"><img src="__LOGO__" alt="Logo de Payacán Tattoo Academy" width="560" height="560"></div>
+    </div>
+  </section>
+
+  <section id="programas" class="w sec">
+    <div class="hd"><h2>Programas</h2><p class="sub">Del primer trazo al portafolio. Precios de ejemplo: en tu versión se editan desde una planilla de Google, sin tocar código.</p></div>
+    <div class="gr" id="sv"></div>
+  </section>
+
+  <section id="metodo" class="w sec" style="padding-top:0">
+    <div class="hd"><h2>El método Payacán</h2><p class="sub">Cuatro pilares para formar tatuadores con criterio, no solo con técnica.</p></div>
+    <div class="gr">
+      <div class="card"><div class="nm">01</div><h3>Técnica desde cero</h3><p class="mut">Línea, sombra y color, paso a paso y con práctica supervisada.</p></div>
+      <div class="card"><div class="nm">02</div><h3>Bioseguridad primero</h3><p class="mut">Higiene y protocolos de trabajo como parte de cada clase.</p></div>
+      <div class="card"><div class="nm">03</div><h3>Portafolio propio</h3><p class="mut">Cada alumno construye diseños y piezas que muestran su estilo.</p></div>
+      <div class="card"><div class="nm">04</div><h3>Mentoría cercana</h3><p class="mut">Retroalimentación directa para corregir y avanzar más rápido.</p></div>
+    </div>
+  </section>
+
+  <section id="visita" class="w sec" style="padding-top:0">
+    <div class="hd"><h2>Agenda tu visita</h2><p class="sub">Así de simple para tus futuros alumnos, y así de ordenado para ti.</p></div>
+    <div class="bk">
+      <form id="f" class="card" novalidate>
+        <fieldset><legend>1 · Programa de interés</legend><div class="chips" id="cs"></div></fieldset>
+        <fieldset><legend>2 · Día</legend><div class="chips" id="cd"></div></fieldset>
+        <fieldset><legend>3 · Hora</legend><div class="chips" id="ch"></div></fieldset>
+        <div class="row">
+          <label>Nombre<input id="n" autocomplete="name" placeholder="Tu nombre"></label>
+          <label>WhatsApp<input id="t" inputmode="tel" autocomplete="tel" placeholder="+56 9 1234 5678"></label>
+        </div>
+        <p id="er" class="er" role="alert"></p>
+        <button class="btn" type="submit">Solicitar visita</button>
+        <p class="fn">Te confirmamos por WhatsApp. En esta demo no se envía ningún dato.</p>
+        <div id="ok" class="ok" role="status"></div>
+      </form>
+      <aside class="op" aria-label="Vista del dueño">
+        <h3>Así le llega a tu academia</h3>
+        <p class="mut">Vista del dueño · datos de ejemplo</p>
+        <div class="pn"><b>Planilla de solicitudes (Google Sheets)</b>
+          <table><thead><tr><th>Día y hora</th><th>Interesado</th><th>Programa</th><th>Estado</th></tr></thead><tbody id="tb"></tbody></table>
+        </div>
+        <div class="pn"><b>Calendario (Google Calendar)</b><ul id="cl"></ul></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="w">
+      <div class="hd" style="margin-bottom:18px"><h2>¿Te gustó? Esta es tu web con reservas</h2></div>
+      <p>Con tu marca, tus programas y tus colores. Plan Inicio desde $200.000, pago único; plan Agenda $350.000, con evento automático en tu calendario. El dominio y el hosting los contratas tú, a tu nombre, y te acompañamos. Incluye un mes de mantenimiento.</p>
+      <a class="btn" href="https://wa.me/56920568354?text=Hola%2C%20vi%20la%20demo%20de%20Payacan%20Tattoo%20Academy%20y%20quiero%20una%20web%20con%20reservas%20para%20mi%20negocio">Quiero mi web con reservas</a>
+    </div>
+  </section>
+</main>
+<footer>Demo creada por Pixel Pro para Payacán Tattoo Academy · Programas, precios, horarios e interesados son datos de ejemplo.</footer>
+<script>
+const $=s=>document.querySelector(s),CLP=n=>'$'+n.toLocaleString('es-CL'),
+mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},
+S=[{id:0,n:'Fundamentos del Tatuaje',l:'Inicial',p:290000,m:'8 clases',d:'Máquina, líneas, higiene y tus primeras prácticas guiadas.'},
+{id:1,n:'Línea fina y detalle',l:'Intermedio',p:240000,m:'6 clases',d:'Trazo limpio, composición y diseños de línea fina.'},
+{id:2,n:'Sombras y realismo',l:'Avanzado',p:340000,m:'8 clases',d:'Degradados, texturas y luz para dar profundidad.'},
+{id:3,n:'Mentoría 1 a 1',l:'Personalizado',p:60000,m:'por sesión',d:'Revisión de portafolio y práctica con tu propio estilo.'}],
+DN=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],
+HS=['11:00','12:00','15:00','16:00','17:00','18:00'],
+days=[...Array(7)].map((_,i)=>{const x=new Date();x.setDate(x.getDate()+i);return x}),
+key=x=>x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate(),
+busy=(k,h)=>[...k+h].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,7)%4===0,
+rows=[{d:'Hoy',h:'17:00',n:'Camila P.',s:'Fundamentos del Tatuaje',c:1},{d:'Mañana',h:'12:00',n:'Joaquín S.',s:'Mentoría 1 a 1',c:1}];
+let sv=0,dy=null,hr=null;
+function chips(el,items,cur,on){el.replaceChildren(...items.map(it=>{const b=mk('button','chip',it.t);b.type='button';b.disabled=!!it.x;b.setAttribute('aria-pressed',String(it.v===cur));b.onclick=()=>on(it.v);return b}))}
+function draw(){
+  chips($('#cs'),S.map(s=>({t:s.n,v:s.id})),sv,v=>{sv=v;draw()});
+  chips($('#cd'),days.map((x,i)=>({t:DN[x.getDay()]+' '+x.getDate(),v:i,x:x.getDay()===0})),dy,v=>{dy=v;hr=null;draw()});
+  const now=new Date();
+  chips($('#ch'),HS.map(h=>({t:h,v:h,x:dy===null||busy(key(days[dy]),h)||(dy===0&&+h.slice(0,2)<=now.getHours())})),hr,v=>{hr=v;draw()});
+}
+function paint(){
+  const tb=$('#tb'),cl=$('#cl');tb.replaceChildren();cl.replaceChildren();
+  rows.forEach(r=>{
+    const tr=mk('tr',r.nw?'nw':'');
+    [r.d+' '+r.h,r.n,r.s].forEach(t=>tr.append(mk('td','',t)));
+    const td=mk('td');td.append(mk('span','st '+(r.c?'c':'p'),r.c?'Confirmada':'Por confirmar'));tr.append(td);tb.append(tr);
+    const li=mk('li','ev');
+    li.append(mk('i','dot '+(r.c?'c':'p')),mk('span','',(r.c?'':'[Por confirmar] ')+'Visita · '+r.s+' — '+r.n),mk('time','',r.h));
+    cl.append(li);
+  });
+}
+S.forEach(s=>{
+  const c=mk('article','card'),p=mk('div','pr'),b=mk('button','btn','Quiero este programa');
+  c.append(mk('div','lv',s.l),mk('h3','',s.n),mk('p','mut',s.d));
+  p.append(mk('b','',CLP(s.p)),mk('span','',s.m));
+  b.type='button';b.onclick=()=>{sv=s.id;draw();$('#visita').scrollIntoView({behavior:'smooth'})};
+  c.append(p,b);$('#sv').append(c);
+});
+$('#f').onsubmit=e=>{
+  e.preventDefault();
+  const n=$('#n').value.trim(),t=$('#t').value.replace(/\D/g,''),er=$('#er');
+  if(dy===null||hr===null){er.textContent='Elige el día y la hora de tu visita.';return}
+  if(n.length<2){er.textContent='Escribe tu nombre.';return}
+  if(t.length<8){er.textContent='Escribe un WhatsApp válido para confirmarte la visita.';return}
+  er.textContent='';
+  const s=S[sv],x=days[dy];
+  rows.forEach(r=>delete r.nw);
+  rows.unshift({d:dy===0?'Hoy':DN[x.getDay()]+' '+x.getDate(),h:hr,n:n,s:s.n,c:0,nw:1});
+  paint();
+  const ok=$('#ok');
+  ok.textContent='¡Listo, '+n.split(' ')[0]+'! Solicitamos tu visita para conocer «'+s.n+'» el '+DN[x.getDay()]+' '+x.getDate()+' a las '+hr+'. Te confirmamos por WhatsApp. Mira a la derecha cómo le llega a la academia.';
+  ok.classList.add('on');hr=null;draw();
+};
+draw();paint();
+</script>
+</body>
+</html>
